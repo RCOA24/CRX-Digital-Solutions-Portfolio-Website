@@ -1,19 +1,44 @@
-# CRX Digital Solutions portfolio
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/CRX-LOGO-fin_white.svg">
+    <img src="public/brand/CRX-LOGO-fin_blue.svg" alt="CRX Digital Solutions" width="240">
+  </picture>
+</p>
 
-A Next.js portfolio for CRX Digital Solutions, presenting selected work, web design and development, software development, and digital marketing. The site uses TypeScript, Tailwind CSS, Motion, and a static export suitable for Hostinger shared hosting. The contact form uses a separate PHP and PHPMailer service.
+<h1 align="center">Create. Refine. eXpand.</h1>
 
-## Run locally
+<p align="center">Design. Development. Digital growth.</p>
 
-Use Node.js 24 and npm.
+---
+
+## Built with purpose
+
+CRX Digital Solutions connects web design and development, software development, and digital marketing to help businesses build a stronger digital presence.
+
+This repository contains the CRX portfolio website: a place to explore selected work, understand our services, and start a conversation about what comes next.
+
+| Create. | Refine. | eXpand. |
+| --- | --- | --- |
+| Design websites and develop software around real business needs. | Improve usability, performance, and the customer experience. | Connect strategy and digital marketing to opportunities for growth. |
+
+## The website
+
+The portfolio combines an editorial presentation with a practical, maintainable foundation. Next.js, TypeScript, Tailwind CSS, and Motion power the frontend. A separate PHP and PHPMailer service handles contact inquiries. The frontend exports as static files for Hostinger shared hosting.
+
+Explore the homepage, selected work, project case studies, services, about, and contact pages. Project details live in `src/content/projects.ts`, so new case studies can use the existing page structure.
+
+## Get started
+
+Use Node.js 24 and npm, then install the dependencies and start the development server:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Next.js. The contact endpoint requires separate PHP and SMTP configuration. See [Hostinger deployment](docs/HOSTINGER_DEPLOYMENT.md) for setup, security, deployment and rollback.
+Open the local URL printed by Next.js. The contact form requires separate PHP and SMTP configuration. The [Hostinger deployment guide](docs/HOSTINGER_DEPLOYMENT.md) covers local setup and the production mail service.
 
-## Build and verify
+## Verify and build
 
 ```bash
 npm run lint
@@ -21,21 +46,23 @@ npm run typecheck
 npm run build
 ```
 
-The static site is generated in `out/`. To inspect it locally, run `php -S 127.0.0.1:4186 -t out` and visit that address. To run browser checks against the exported site, install Playwright Chromium with `npx playwright install chromium`, then run `npm run test:browser` in another terminal. The PHP backend checks run with `node scripts/check-contact.mjs` after installing its Composer dependencies.
+The production build creates `out/`. To preview the export, run `php -S 127.0.0.1:4186 -t out` and open that address. For browser checks, install Chromium with `npx playwright install chromium`, then run `npm run test:browser` in another terminal. Run `node scripts/check-contact.mjs` for PHP backend checks after installing the Composer dependencies.
 
-## Search visibility and launch
+## Before launch
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the confirmed production HTTPS origin before building for release. Without it, the export blocks search indexing and does not publish canonical URLs or a populated sitemap. Set the confirmed public URL before deployment and rebuild. `NEXT_PUBLIC_CONTACT_ENDPOINT` defaults to `/api/contact.php`; credentials belong in private server configuration, never in frontend environment variables.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the confirmed production HTTPS origin before building. Without it, the export blocks search indexing and omits canonical URLs and a populated sitemap. The contact endpoint defaults to `/api/contact.php`; store SMTP credentials in private server configuration.
 
-After launch, verify that the HTTPS homepage and nested URLs return successful responses, `robots.txt` permits crawling, page source has the correct canonical URL, and `/sitemap.xml` lists the production URLs. Add and verify the domain in Google Search Console and Bing Webmaster Tools, submit the sitemap, and monitor indexing and search performance. See [search visibility recommendations](docs/SEO_RECOMMENDATIONS.md) for the remaining content and AI search work.
+Confirm permission to publish project imagery, add verified business contact details, and test email delivery with an authorized sender. After deployment, check the live pages, canonical URLs, `robots.txt`, and sitemap. Verify the domain in Google Search Console and Bing Webmaster Tools and submit the sitemap. See the [SEO recommendations](docs/SEO_RECOMMENDATIONS.md) for further guidance.
 
-## Project structure
+## Project guide
 
-- `src/app` contains pages, metadata, sitemap and robots rules.
-- `src/content/projects.ts` contains the case-study data.
-- `src/components` contains layout, sections and interactive components.
-- `public/brand` contains the supplied logo assets, and `public/projects` contains project previews.
-- `backend` contains the PHP contact handler, configuration example and Composer lockfile.
-- `docs/IMPLEMENTATION_PLAN.md` records implementation and verification.
+| Location | Purpose |
+| --- | --- |
+| `src/app` | Pages, metadata, sitemap, and robots rules |
+| `src/components` | Layout, sections, and interactive components |
+| `src/content/projects.ts` | Structured case-study content |
+| `public/brand` and `public/projects` | Brand assets and project previews |
+| `backend` | PHP contact handler, configuration example, and Composer lockfile |
+| `docs` | Brand guide, implementation plan, SEO recommendations, and deployment instructions |
 
-Confirm permission to publish project screenshots and provide verified business contact details before launch. Configure a verified sender and test email delivery on the hosting environment.
+The [CRX brand concept guide](docs/CRX_Digital_Solutions_Brand_Concept_Guide.pdf) is the source for the identity, voice, and visual direction used throughout the project.
