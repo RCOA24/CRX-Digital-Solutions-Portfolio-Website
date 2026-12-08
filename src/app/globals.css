@@ -217,6 +217,39 @@ footer nav a {
   text-decoration-thickness: 2px;
   text-underline-offset: 0.14em;
 }
+.work-heading {
+  background: var(--crx-charcoal);
+  color: white;
+}
+.work-heading-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding-block: 1.35rem;
+}
+.work-heading :is(h1, h2) {
+  font-size: clamp(1.5rem, 2vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+.featured-project { background: var(--crx-blue); color: white; }
+.featured-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; min-height: clamp(26rem, 38vw, 38rem); padding-block: clamp(3.5rem, 7vw, 7rem); }
+.featured-copy h1 { font-size: clamp(3.2rem, 6.5vw, 7rem); max-width: 15ch; }
+.featured-copy p:not(.eyebrow) { max-width: 34ch; font-size: clamp(1rem, 1.25vw, 1.2rem); }
+.featured-link { border: 1px solid white; padding: .8rem 1.2rem; font-weight: 600; }
+.featured-link:hover { background: white; color: var(--crx-charcoal); }
+.work-heading p { font-size: 0.875rem; }
+.work-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.work-tile { display: block; position: relative; overflow: hidden; background: var(--crx-charcoal); }
+.work-tile picture { display: block; overflow: hidden; }
+.work-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: top; transition: transform 400ms ease; }
+.work-tile-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; flex-wrap: wrap; padding: 1rem 4.5%; color: white; font-size: 0.875rem; }
+.work-tile-title { font-family: var(--face-display), sans-serif; font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.work-tile:focus-visible { outline: 4px solid var(--crx-mint); outline-offset: -4px; z-index: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .work-tile:hover img { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .work-tile img { transition: none; } }
+@media (max-width: 700px) { .work-gallery { grid-template-columns: 1fr; } }
 .service-row {
   border-top: 1px solid var(--crx-slate);
   display: grid;
