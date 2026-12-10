@@ -3,7 +3,8 @@ import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "@/components/layout/nav";
-import { links, origin } from "@/config/site";
+import { Copyright } from "@/components/layout/copyright";
+import { origin } from "@/config/site";
 import "./globals.css";
 const display = localFont({
   src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
@@ -24,50 +25,30 @@ export const metadata: Metadata = {
   },
   metadataBase: origin ? new URL(origin) : null,
 };
-function Logo({ reverse = false }: { reverse?: boolean }) {
-  return (
-    <Link href="/" className="brand">
-      <Image
-        width={220}
-        height={110}
-        src={"/brand/CRX-LOGO-fin_" + (reverse ? "white" : "blue") + ".svg"}
-        alt="CRX Digital Solutions home"
-        priority={!reverse}
-      />
-    </Link>
-  );
-}
+const footerLinks = [["Work", "/#work"], ["Services", "/#services"], ["Studio", "/#studio"]] as const;
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={display.variable + " " + body.variable}>
-      <body>
+      <body id="top">
         <a className="skip" href="#content">
           Skip to content
         </a>
-        <header className="shell mast">
-          <Logo />
+        <header className="site-masthead"><div className="shell mast">
+          <Link href="/" className="reference-brand" aria-label="CRX Digital Solutions home"><Image src="/brand/CRX-LOGO-fin_blue.svg" width={180} height={90} alt="" priority /></Link>
           <Nav />
-        </header>
+        </div></header>
         <main id="content">{children}</main>
         <footer>
-          <div className="shell flex flex-wrap justify-between gap-10 py-10">
-            <div>
-              <Logo reverse />
-              <p className="mt-4 font-display font-medium">Create. Refine. eXpand.</p>
-            </div>
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap items-center gap-6"
-            >
-              {links.map(([name, url]) => (
-                <Link key={url} href={url}>
-                  {name}
-                </Link>
-              ))}
-            </nav>
+          <div className="ref-footer shell">
+            <div className="ref-footer-top"><span>GOOD WORK STARTS WITH A CONVERSATION</span><span>Your next chapter, together.</span></div>
+            <Link className="ref-contact-heading" href="/contact/">What are you<br />working on?<span aria-hidden="true">↗</span></Link>
+            <div className="ref-footer-inquiry"><p>Tell us what you’re building.<br />We’ll help you find the next step.</p><Link className="ref-button ref-button-light" href="/contact/">Discuss your project <span aria-hidden="true">↗</span></Link></div>
           </div>
-          <div className="shell pb-6 text-sm">
-            © {new Date().getFullYear()} CRX Digital Solutions
+          <div className="shell reference-footer-bottom">
+            <Link href="/" className="reference-footer-brand" aria-label="CRX Digital Solutions home"><Image src="/brand/CRX-LOGO-fin_white.svg" width={150} height={75} alt="" /></Link>
+            <Copyright initialYear={new Date().getFullYear()} />
+            <nav aria-label="Footer navigation">{footerLinks.map(([name, url]) => <Link key={url} href={url}>{name}</Link>)}</nav>
+            <a href="#top">Back to top ↑</a>
           </div>
         </footer>
         <script

@@ -2,9 +2,8 @@
 import { useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { links } from "@/config/site";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+const links = [["Work", "/#work"], ["Services", "/#services"], ["Studio", "/#studio"]] as const;
 export function Nav() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -26,7 +25,7 @@ export function Nav() {
         aria-controls="main-nav"
         onClick={() => setOpen(!open)}
       >
-        {open ? <X /> : <Menu />}Menu
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span className="menu-label">Menu</span>
       </button>
       <nav id="main-nav" data-open={open} aria-label="Main navigation">
         {links.map(([name, href]) => (
@@ -39,12 +38,8 @@ export function Nav() {
             {name}
           </Link>
         ))}
-        <Button asChild>
-          <Link href="/contact/" onClick={() => setOpen(false)}>
-            Discuss your project
-          </Link>
-        </Button>
       </nav>
+      <Link className="mast-contact" href="/contact/" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={17} aria-hidden="true" /></Link>
     </div>
   );
 }
