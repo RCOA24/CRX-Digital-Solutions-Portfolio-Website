@@ -1,2 +1,19 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Serve the Markdown homepage only when it is explicitly accepted.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/markdown\s*;\s*q=0(?:\.0*)?(?:\s*[,;]|\s*$) [NC]
+RewriteRule ^$ /index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header append Vary Accept
+Header append Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType text/markdown .md
+</IfModule>
