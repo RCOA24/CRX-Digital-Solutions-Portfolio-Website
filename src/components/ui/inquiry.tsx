@@ -22,7 +22,7 @@ export function Inquiry() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...values, consent: values.consent === "on" }),
-          signal: AbortSignal.timeout(20000),
+          signal: AbortSignal.timeout(45000),
         },
       );
       const data = await response.json();
@@ -114,7 +114,7 @@ export function Inquiry() {
         Digital Solutions can use these details to respond to my inquiry.
       </label>
       <Button type="submit" disabled={status === "sending"}>
-        Send inquiry
+        {status === "sending" ? "Sending…" : "Send inquiry"}
       </Button>
       <p role="status" className="mt-4" aria-live="polite">
         {message}

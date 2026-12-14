@@ -15,6 +15,7 @@ const web = path.join(root, "public_html"),
 await mkdir(api, { recursive: true });
 await mkdir(priv);
 await copyFile("backend/contact.php", path.join(api, "contact.php"));
+await copyFile("backend/inquiry.php", path.join(priv, "inquiry.php"));
 const socket = createServer();
 socket.listen(0, "127.0.0.1");
 await once(socket, "listening");
@@ -34,6 +35,7 @@ const form = {
   service: "Help me decide",
   budget: "To be discussed",
   consent: true,
+  website: "",
 };
 const post = (body) =>
   fetch(url, {

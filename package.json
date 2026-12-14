@@ -10,6 +10,7 @@
     "build": "next build",
     "lint": "eslint src scripts",
     "typecheck": "next typegen && tsc --noEmit",
+    "test": "php tests/inquiry.php && php tests/mail-headers.php && node scripts/check-contact.mjs",
     "test:browser": "node scripts/check-site.mjs"
   },
   "dependencies": {
