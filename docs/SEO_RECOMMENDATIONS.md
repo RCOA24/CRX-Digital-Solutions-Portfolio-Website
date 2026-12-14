@@ -16,6 +16,12 @@
 
 ## AI search
 
+For public release, set `NEXT_PUBLIC_SITE_URL=https://crxsolution.com` during the build. Without it the preview export blocks indexing and produces an empty sitemap. The production robots policy permits crawling and states `search=yes, ai-train=no`; this expresses a preference and compliance depends on each crawler. Review Hostinger CDN and bot protection if scanners remain blocked. Sitemap dates in `src/app/sitemap.ts` should change only when the associated content changes materially.
+
+Keep `public/llms.txt` and `public/index.md` in sync with the public pages. The `.htaccess` rules request Markdown negotiation and a Link header where Apache-compatible modules are enabled; merge them into existing hosting configuration and verify the live responses and `Vary: Accept` after deployment. A PHP development server does not validate `.htaccess`.
+
+The optional, read-only WebMCP tool lists services and does not submit inquiries. Browser support and discovery are not guaranteed. There is no hosted MCP server; do not publish a server card pointing to a nonexistent endpoint. Do not invent a legal page, telephone number, address, or social profile to satisfy a score.
+
 Keep important content in crawlable HTML, allow indexing and useful snippets on the public site, and make claims specific and verifiable. Google states that its AI search features use the same foundational search practices and do not require a special AI schema. Structured data should describe visible, accurate information and be validated after deployment. No configuration guarantees inclusion or rankings.
 
 Review crawler policies separately for each search or AI service if CRX has specific preferences about search visibility and training. Do not block a crawler without understanding its documented purpose and the effect on discovery.
