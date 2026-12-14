@@ -6,6 +6,7 @@ out/
 !.env.example
 backend/vendor/
 backend/config.php
+backend/config.example.php
 .qa/
 next-env.d.ts
 

@@ -32,8 +32,20 @@ domain/
 
 1. In hPanel select PHP 8.2 or later with OpenSSL enabled. Confirm PHP executes `.php` files in the selected domain. The server layout must match the diagram; if it differs, adjust the private path in the handler before release.
 2. Run `composer install --working-dir=backend --no-dev --optimize-autoloader` with the committed lockfile in a trusted build environment, or run it on the server in a private directory containing the two Composer files. Copy the resulting `vendor/` to `crx-mail/`.
-3. Copy `backend/inquiry.php` to `crx-mail/inquiry.php` and `backend/contact.php` to `public_html/api/contact.php`. Copy `backend/config.example.php` to `crx-mail/config.php` and replace the password placeholder privately. The example sets Hostinger SMTP on port 465 with implicit TLS, the authenticated developer mailbox as sender and info mailbox as recipient. Confirm these settings against the account's actual email configuration. Never put config, vendor, rate data or logs in `public_html` or the static export.
+3. Copy `backend/inquiry.php` to `crx-mail/inquiry.php` and `backend/contact.php` to `public_html/api/contact.php`. Create `crx-mail/config.php` privately using the configuration below, replacing the password placeholder. Confirm these settings against the account's actual email configuration. Never put config, vendor, rate data or logs in `public_html` or the static export.
 4. Restrict access to the private directory, config and log to the account and PHP worker (for example, directories 750 and files 640 where the hosting ownership supports it). The worker must write the private directory for `rate-limits.json` and the private PHP error log. Configure PHP `display_errors=Off`, `log_errors=On` and `error_log` to the absolute private `crx-mail/php-error.log` path through the host's supported PHP settings. Monitor and rotate that log. Do not disable TLS certificate checks.
+
+Create `config.php` only in the private directory:
+
+```php
+<?php
+return [
+    'host' => 'smtp.hostinger.com', 'port' => 465, 'encryption' => 'ssl',
+    'username' => 'developer@crxsolution.com', 'password' => 'REPLACE_WITH_SERVER_SIDE_SECRET',
+    'sender' => 'developer@crxsolution.com', 'sender_name' => 'CRX Digital Solutions',
+    'recipient' => 'info@crxsolution.com',
+];
+```
 
 Visitor email becomes Reply-To on the internal message. The endpoint limits each connecting IP to five valid attempts per 15 minutes using a locked private file; do not trust forwarded IP headers unless the server has been explicitly configured to supply a trusted client address. Shared proxies can cause users to share a limit. Acknowledgment failure is logged without failing a successful internal send. SMTP acceptance does not guarantee inbox delivery, and a connection lost after sending can leave the visitor uncertain whether a retry will duplicate an inquiry.
 

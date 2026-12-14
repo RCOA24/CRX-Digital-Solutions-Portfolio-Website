@@ -1,0 +1,15 @@
+# CRX Digital Solutions
+
+> CRX Digital Solutions is a creative and technical partner for businesses building or improving their digital presence.
+
+## Services
+
+- [Services](https://crxsolution.com/services/): Web design and development, software development, and digital marketing.
+- [About CRX](https://crxsolution.com/about/): The team's approach to creative and technical work.
+- [Contact](https://crxsolution.com/contact/): Discuss a project with CRX Digital Solutions.
+
+## Selected work
+
+- [Work](https://crxsolution.com/work/): Selected projects.
+- [Blueprint](https://crxsolution.com/work/blueprint/): A website for architecture, construction, and renovation.
+- [Dembassy](https://crxsolution.com/work/dembassy/): A website redesign concept for immigration and business services.
